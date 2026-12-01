@@ -1,0 +1,117 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\wwwroot\\certificates\\sample-certificate.pdf||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:wwwroot\\certificates\\sample-certificate.pdf||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\services\\imageupload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:services\\imageupload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|c:\\users\\jagri\\downloads\\thelearningparadise_sqlserver_final_\\thelearningparadise_sqlserver_final_v15\\thelearningparadise\\migrations\\202610030002_completesqlserverschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5D7D1E6-0A4C-4F8C-A4C2-4A0D9C8F1F11}|TheLearningParadise.csproj|solutionrelative:migrations\\202610030002_completesqlserverschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAuwIMAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T16:23:50.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "sample-certificate.pdf",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\wwwroot\\certificates\\sample-certificate.pdf",
+              "RelativeDocumentMoniker": "wwwroot\\certificates\\sample-certificate.pdf",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\wwwroot\\certificates\\sample-certificate.pdf",
+              "RelativeToolTip": "wwwroot\\certificates\\sample-certificate.pdf",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-10-07T11:51:32.021Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StudentController.cs",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "Controllers\\StudentController.cs",
+              "ViewState": "AgIAAPEBAAAAAAAAAADgvwECAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T04:47:07.157Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "202610030002_CompleteSqlServerSchema.cs",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Migrations\\202610030002_CompleteSqlServerSchema.cs",
+              "RelativeDocumentMoniker": "Migrations\\202610030002_CompleteSqlServerSchema.cs",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Migrations\\202610030002_CompleteSqlServerSchema.cs",
+              "RelativeToolTip": "Migrations\\202610030002_CompleteSqlServerSchema.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAACgAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T04:46:16.135Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ImageUpload.cs",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Services\\ImageUpload.cs",
+              "RelativeDocumentMoniker": "Services\\ImageUpload.cs",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\Services\\ImageUpload.cs",
+              "RelativeToolTip": "Services\\ImageUpload.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAgwBkAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-07T04:46:04.251Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\jagri\\Downloads\\TheLearningParadise_SQLServer_FINAL_\\TheLearningParadise_SQLServer_FINAL_v15\\TheLearningParadise\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-07T04:41:52.637Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

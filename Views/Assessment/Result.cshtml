@@ -1,0 +1,54 @@
+@model AssessmentResultViewModel
+@{
+    ViewData["Title"] = "Assessment Result";
+    var percent = Model.Total == 0 ? 0 : (int)Math.Round(Model.Score * 100.0 / Model.Total);
+    var questions = ViewBag.Questions as List<AssessmentQuestion> ?? new List<AssessmentQuestion>();
+    var answers = ViewBag.Answers as Dictionary<int, string> ?? new Dictionary<int, string>();
+    string OptionText(AssessmentQuestion q, string? letter) => letter switch
+    {
+        "A" => q.OptionA,
+        "B" => q.OptionB,
+        "C" => q.OptionC,
+        "D" => q.OptionD,
+        _ => "No answer"
+    };
+}
+<section class="result-card">
+    <div class="result-icon">@(percent >= 80 ? "✓" : "!")</div>
+    <span class="eyebrow">ASSESSMENT RESULT</span>
+    <h1>@Model.Score / @Model.Total correct</h1>
+    <div class="score-ring"><strong>@percent%</strong></div>
+    <p>
+        @if (percent == 100) { <text>Perfect score. You clearly know this topic well.</text> }
+        else if (percent >= 80) { <text>Excellent work. Check the few answers you missed below to fill the gaps.</text> }
+        else if (percent >= 50) { <text>Good effort. Read the explanations below, review the lesson, then try again to improve your score.</text> }
+        else { <text>This topic needs more practice. Read the explanations below, revisit the lesson and try again.</text> }
+    </p>
+    <div class="result-actions">
+        <a class="btn" asp-action="Take" asp-route-id="@Model.Resource.Id">Try again</a>
+        <a class="btn secondary" asp-controller="Assessment" asp-action="Index">All assessments</a>
+        <a class="btn secondary" asp-controller="Student" asp-action="Learn" asp-route-id="@Model.Resource.Id">Review lesson</a>
+    </div>
+</section>
+
+<section class="quiz-review">
+    <h2>Review your answers</h2>
+    @for (int i = 0; i < questions.Count; i++)
+    {
+        var q = questions[i];
+        answers.TryGetValue(q.Id, out var given);
+        var correct = given == q.CorrectAnswer;
+        <article class="review-item @(correct ? "is-correct" : "is-wrong")">
+            <div class="review-head"><span class="review-num">@(i + 1)</span><strong>@q.Question</strong><span class="review-badge">@(correct ? "Correct" : "Incorrect")</span></div>
+            <p class="review-line"><small>Your answer</small> @(given == null ? "No answer" : given + ". " + OptionText(q, given))</p>
+            @if (!correct)
+            {
+                <p class="review-line right"><small>Correct answer</small> @(q.CorrectAnswer + ". " + OptionText(q, q.CorrectAnswer))</p>
+            }
+            @if (!string.IsNullOrWhiteSpace(q.Explanation))
+            {
+                <p class="review-why"><b>Why:</b> @q.Explanation</p>
+            }
+        </article>
+    }
+</section>

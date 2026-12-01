@@ -1,0 +1,101 @@
+@using Microsoft.EntityFrameworkCore
+@using System.Security.Claims
+@inject TheLearningParadise.Data.AppDbContext Db
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="TheLearningParadise — a modern digital learning platform for lessons, resources, assessments and community learning.">
+    <meta name="theme-color" content="#0059ef">
+    <meta property="og:title" content="TheLearningParadise">
+    <meta property="og:description" content="Explore, practice and progress with digital learning resources.">
+    <title>@ViewData["Title"] · TheLearningParadise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg">
+    <link rel="apple-touch-icon" href="~/favicon.svg">
+    <link rel="manifest" href="~/site.webmanifest">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+    <!-- INTERNAL CSS: page-level <style> block (small accessibility tweaks) -->
+    <style>
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid #635bff;
+            outline-offset: 2px;
+        }
+        ::selection { background: #635bff; color: #fff; }
+    </style>
+</head>
+<body>
+<div class="brand-intro" id="brandIntro" aria-hidden="true"><img src="~/images/thelearningparadise-logo-master.png" alt=""><span>Learn · Practise · Progress</span></div>
+<div class="page-progress" id="pageProgress"></div>
+<div class="announcement"><div><span class="announcement-dot"></span><span>Learn anywhere · practice anytime · track your progress</span></div><a asp-controller="Resources" asp-action="Index">Explore the library <span>→</span></a></div>
+<header class="topbar topbar-dark">
+    <div class="nav-shell">
+        <a class="brand brand-logo" asp-controller="Home" asp-action="Index" aria-label="TheLearningParadise home">
+            <span class="brand-logo-frame"><img src="~/images/thelearningparadise-logo-master.png" asp-append-version="true" alt="TheLearningParadise" class="site-logo"></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+        <nav id="mainNav" aria-label="Main navigation">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Resources" asp-action="Index">Explore</a>
+            <a asp-controller="Assessment" asp-action="Index" class="student-nav">Practice</a>
+            <a asp-controller="Lab" asp-action="Index">Virtual Labs</a>
+            <a asp-controller="Forum" asp-action="Index">Community</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            @if(User.Identity?.IsAuthenticated==true)
+            {
+                var uidText = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                var uid = int.TryParse(uidText, out var navUid) ? navUid : 0;
+                var unread = uid > 0 ? await Db.Notifications.CountAsync(x => x.UserId == uid && !x.IsRead) : 0;
+                <a class="nav-learning" asp-controller="Student" asp-action="Index"><span>▣</span> My Learning</a>
+                <a class="nav-notifications" asp-controller="Student" asp-action="Notifications" title="Notifications"><span>🔔</span>@if(unread>0){<b>@unread</b>}</a>
+                @if(User.IsInRole("Admin")||User.IsInRole("Instructor")){<a class="nav-admin" asp-controller="Admin" asp-action="Index"><span>Dashboard</span></a>
+                <a class="nav-admin" asp-controller="Admin" asp-action="Payments"><span>Payments</span></a>}
+                var me = uid > 0 ? await Db.Users.Where(x => x.Id == uid).Select(x => new { x.FullName, x.ProfilePictureUrl }).FirstOrDefaultAsync() : null;
+                <a class="nav-profile" asp-controller="Profile" asp-action="Index" title="My profile" aria-label="My profile">@await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = me?.FullName ?? User.Identity?.Name ?? "", Url = me?.ProfilePictureUrl, Size = "xs" })</a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">@Html.AntiForgeryToken()<button class="nav-logout" type="submit">Logout</button></form>
+            }
+            else
+            {
+                <a class="nav-login" asp-controller="Account" asp-action="Login">Sign in</a>
+                <a class="btn small nav-cta" asp-controller="Account" asp-action="Register">Get started <span>→</span></a>
+            }
+        </nav>
+    </div>
+</header>
+<main>
+    @if(TempData["Success"]!=null){<div class="alert success"><span>✓</span>@Html.AntiForgeryToken() @TempData["Success"]<button type="button" onclick="this.parentElement.remove()" aria-label="Dismiss">×</button></div>}
+    @if(TempData["Error"]!=null){<div class="alert error"><span>!</span> @TempData["Error"]<button type="button" onclick="this.parentElement.remove()" aria-label="Dismiss">×</button></div>}
+    @RenderBody()
+</main>
+<footer>
+    <div class="footer-main">
+        <div class="footer-brand-block">
+            <img class="footer-logo" src="~/images/thelearningparadise-logo-master.png" asp-append-version="true" alt="TheLearningParadise">
+            <p>A focused digital learning environment for multimedia resources, practice, assessment and progress.</p>
+            <div class="footer-social"><span>f</span><span>in</span><span>▶</span><span>◎</span></div>
+        </div>
+        <div class="footer-column"><span class="eyebrow">LEARN</span><a asp-controller="Resources" asp-action="Index">Resource library</a><a asp-controller="Assessment" asp-action="Index">Self-assessments</a><a asp-controller="Forum" asp-action="Index">Community</a></div>
+        <div class="footer-column"><span class="eyebrow">PLATFORM</span><a asp-controller="Home" asp-action="About">About</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Profile" asp-action="Index">My profile</a>
+                <a asp-controller="Student" asp-action="Notifications">Notifications</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register">Create account</a>
+                <a asp-controller="Account" asp-action="Login">Student sign in</a>
+            }
+        </div>
+        <div class="footer-column"><span class="eyebrow">YOUR JOURNEY</span><a asp-controller="Lab" asp-action="Index">Hands-on labs</a><a asp-controller="Student" asp-action="Index">Learning dashboard</a><a asp-controller="Payment" asp-action="History">Course purchases</a></div>
+    </div>
+    <div class="footer-bottom"><small>© 2026 TheLearningParadise. All rights reserved.</small><span>Explore <b>·</b> Learn <b>·</b> Practice <b>·</b> Progress</span></div>
+</footer>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts",required:false)
+</body>
+</html>

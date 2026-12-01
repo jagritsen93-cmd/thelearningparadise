@@ -1,0 +1,103 @@
+@model IEnumerable<Resource>
+@{
+    ViewData["Title"] = "Explore resources";
+    var cats = ViewBag.Categories as List<string> ?? new List<string>();
+    var search = Context.Request.Query["search"].ToString();
+    var category = Context.Request.Query["category"].ToString();
+    var ownedIds = ViewBag.OwnedIds as List<int> ?? new List<int>();
+}
+
+<section class="page-head page-brand-head compact reveal">
+    <div class="page-head-grid">
+        <div>
+            <span class="eyebrow">RESOURCE LIBRARY</span>
+            <h1>Explore &amp; learn.</h1>
+            <p>Find digital learning materials, multimedia lessons and practical activities organized by topic.</p>
+        </div>
+        <div class="library-stat">
+            <strong>@Model.Count()</strong>
+            <span>resources available</span>
+        </div>
+    </div>
+</section>
+
+<section class="filters">
+    <form method="get" class="search-panel">
+        <div class="search-box">
+            <span>⌕</span>
+            <input name="search" value="@search" placeholder="Search lessons, topics or resources..." aria-label="Search resources" />
+        </div>
+
+        <select name="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+            @foreach (var c in cats)
+            {
+                if (category == c)
+                {
+                    <option value="@c" selected>@c</option>
+                }
+                else
+                {
+                    <option value="@c">@c</option>
+                }
+            }
+        </select>
+
+        <button class="btn" type="submit">Search</button>
+
+        @if (!string.IsNullOrWhiteSpace(search) || !string.IsNullOrWhiteSpace(category))
+        {
+            <a class="clear-filter" asp-action="Index">Clear</a>
+        }
+    </form>
+</section>
+
+<div class="cards resource-grid">
+    @foreach (var r in Model)
+    {
+        <article class="card resource-card reveal">
+            <div class="card-image">
+                <img src="@r.ImageUrl" alt="@r.Title" loading="lazy" />
+                <span class="image-badge">@r.ResourceType</span>
+
+                @if (r.Price > 0 && ownedIds.Contains(r.Id))
+                {
+                    <span class="premium-badge owned">PURCHASED</span>
+                }
+                else if (r.Price > 0)
+                {
+                    <span class="premium-badge">PREMIUM</span>
+                }
+            </div>
+
+            <div class="card-body">
+                <div class="pill-row">
+                    <span class="pill">@r.Category</span>
+                    <span class="duration">◷ @r.DurationMinutes min</span>
+                </div>
+
+                <h3>@r.Title</h3>
+                <p>@r.Description</p>
+
+                <div class="card-meta">
+                    <span class="price-label">
+                        @(r.Price > 0 ? $"NPR {r.Price:N0}" : "FREE")
+                    </span>
+                    <a asp-action="Details" asp-route-id="@r.Id">
+                        View resource <b>→</b>
+                    </a>
+                </div>
+            </div>
+        </article>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state full-grid">
+            <div class="empty-icon">⌕</div>
+            <h2>No resources found</h2>
+            <p>Try a different keyword or remove the category filter.</p>
+            <a class="btn secondary" asp-action="Index">Show all resources</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,6 @@
+@model IEnumerable<TheLearningParadise.Models.CoursePayment>
+@{ ViewData["Title"]="Payment History"; }
+<section class="section"><span class="eyebrow">MY ACCOUNT</span><h1>Payment History</h1>
+<div class="table-wrap"><table><thead><tr><th>Course</th><th>Order</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>
+@foreach(var p in Model){<tr><td>@p.Resource?.Title</td><td>@p.OrderId</td><td>NPR @p.Amount.ToString("0.00")</td><td><span class="status status-@p.Status.ToLower()">@p.Status</span>@if(!string.IsNullOrWhiteSpace(p.AdminNote)){<small> @p.AdminNote</small>}</td><td>@p.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</td></tr>}
+</tbody></table></div></section>

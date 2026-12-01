@@ -1,0 +1,91 @@
+@model PublicProfileViewModel
+@{
+    var u = Model.User;
+    var isStaff = u.Role == "Admin" || u.Role == "Instructor";
+    ViewData["Title"] = u.FullName + "'s Profile";
+}
+<section class="profile-hero">
+    <div class="profile-avatar-wrap">
+        @await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = u.FullName, Url = u.ProfilePictureUrl, Size = "xl" })
+    </div>
+    <div class="profile-intro">
+        <span class="eyebrow">LEARNER PROFILE</span>
+        <h1>@u.FullName</h1>
+        <div class="profile-tags">
+            <span>@@@u.Username</span>
+            @if (isStaff) { <span class="role-chip">@u.Role</span> }
+            <span>Member since @u.CreatedAt.ToLocalTime().ToString("MMM yyyy")</span>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(u.Bio))
+        {
+            <p class="profile-bio">@u.Bio</p>
+        }
+        else
+        {
+            <p class="profile-bio muted">This learner has not added a bio yet.</p>
+        }
+    </div>
+</section>
+
+<section class="stats dashboard-stats profile-stats">
+    <div class="stat-card accent"><div class="stat-icon">✓</div><span>COURSES COMPLETED</span><strong>@Model.CompletedCourses</strong><small>completed learning</small></div>
+    <div class="stat-card"><div class="stat-icon">💬</div><span>DISCUSSIONS</span><strong>@Model.Discussions</strong><small>started in Community</small></div>
+    <div class="stat-card"><div class="stat-icon">↩</div><span>REPLIES</span><strong>@Model.Replies</strong><small>community replies</small></div>
+    <div class="stat-card"><div class="stat-icon">👍</div><span>LIKES RECEIVED</span><strong>@Model.LikesReceived</strong><small>helpful contributions</small></div>
+</section>
+
+<section class="profile-grid">
+    <div class="profile-main">
+        <div class="profile-panel">
+            <div class="section-head">
+                <div><span class="eyebrow">ACHIEVEMENTS</span><h2>Completed courses</h2></div>
+            </div>
+            @if (!Model.CompletedCourseList.Any())
+            {
+                <p class="muted">No completed courses to display yet.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var course in Model.CompletedCourseList)
+                    {
+                        <li>
+                            <span><strong>@course.Title</strong><small>@course.Category · Completed</small></span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="profile-panel">
+            <div class="section-head">
+                <div><span class="eyebrow">COMMUNITY</span><h2>Recent discussions</h2></div>
+                <a asp-controller="Forum" asp-action="Index">Open community →</a>
+            </div>
+            @if (!Model.RecentPosts.Any())
+            {
+                <p class="muted">No discussions yet.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var post in Model.RecentPosts)
+                    {
+                        <li>
+                            <span><strong>@post.Title</strong><small>@post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</small></span>
+                            <a class="btn small secondary" href="@($"{Url.Action("Index", "Forum")}#post-{post.Id}")">View</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+
+    <aside class="profile-side">
+        <div class="profile-panel">
+            <div class="section-head"><div><span class="eyebrow">ABOUT</span><h2>@u.FullName</h2></div></div>
+            <p class="muted">This profile shows public learning and community activity. Private account details are not displayed.</p>
+            <a class="btn secondary" asp-controller="Forum" asp-action="Index">Back to Community</a>
+        </div>
+    </aside>
+</section>

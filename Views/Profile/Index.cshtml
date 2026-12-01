@@ -1,0 +1,158 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+    var u = Model.User;
+    var isStaff = u.Role == "Admin" || u.Role == "Instructor";
+}
+<section class="profile-hero">
+    <div class="profile-avatar-wrap">
+        @await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = u.FullName, Url = u.ProfilePictureUrl, Size = "xl" })
+    </div>
+    <div class="profile-intro">
+        <span class="eyebrow">MY PROFILE</span>
+        <h1>@u.FullName</h1>
+        <div class="profile-tags">
+            <span>@@@u.Username</span>
+            <span class="role-chip">@u.Role</span>
+            <span>@u.Email</span>
+            <span>Member since @u.CreatedAt.ToLocalTime().ToString("MMM yyyy")</span>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(u.Bio)) { <p class="profile-bio">@u.Bio</p> }
+        else { <p class="profile-bio muted">Add a short bio so other learners know who you are.</p> }
+        <div class="profile-actions">
+            <a class="btn" href="#edit">Edit profile</a>
+            @if (isStaff) { <a class="btn secondary" asp-controller="Admin" asp-action="Index">Open admin dashboard</a> }
+            else { <a class="btn secondary" asp-controller="Student" asp-action="Index">My learning</a> }
+        </div>
+    </div>
+</section>
+
+<section class="stats dashboard-stats profile-stats">
+    <div class="stat-card accent"><div class="stat-icon">▣</div><span>COURSES BOUGHT</span><strong>@Model.PurchasedCourses</strong><small>verified purchases</small></div>
+    <div class="stat-card"><div class="stat-icon">✓</div><span>COMPLETED</span><strong>@Model.CompletedCourses</strong><small>@Model.InProgressCourses in progress</small></div>
+    <div class="stat-card"><div class="stat-icon">LAB</div><span>LABS COMPLETED</span><strong>@Model.LabsCompleted</strong><small>virtual lab practice</small></div>
+    <div class="stat-card"><div class="stat-icon">%</div><span>QUIZ AVERAGE</span><strong>@Model.AverageQuizPercent%</strong><small>@Model.QuizAttempts attempt@(Model.QuizAttempts == 1 ? "" : "s")</small></div>
+    <div class="stat-card"><div class="stat-icon">💬</div><span>COMMUNITY</span><strong>@(Model.Discussions + Model.Replies)</strong><small>@Model.Discussions posts · @Model.Replies replies</small></div>
+    <div class="stat-card"><div class="stat-icon">👍</div><span>LIKES RECEIVED</span><strong>@Model.LikesReceived</strong><small>on your posts and replies</small></div>
+</section>
+
+<section class="profile-grid">
+    <div class="profile-main">
+        <div class="profile-panel">
+            <div class="section-head"><div><span class="eyebrow">ACHIEVEMENTS</span><h2>My certificates</h2></div></div>
+            @if (!Model.Certificates.Any())
+            {
+                <p class="muted">Finish all five modules (and the video and PDF activities) of a course to earn its certificate.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var c in Model.Certificates)
+                    {
+                        <li>
+                            <span><strong>@c.Course.Title</strong><small>@c.Course.Category@(c.Purchased ? " · Purchased" : "")</small></span>
+                            <a class="btn small secondary" asp-controller="Student" asp-action="DownloadCertificate" asp-route-id="@c.Course.Id">Download PDF</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="profile-panel">
+            <div class="section-head"><div><span class="eyebrow">PRACTICE</span><h2>Recent quiz results</h2></div><a asp-controller="Assessment" asp-action="Index">All quizzes →</a></div>
+            @if (!Model.RecentQuizzes.Any())
+            {
+                <p class="muted">You haven't taken a self-assessment yet.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var a in Model.RecentQuizzes)
+                    {
+                        var pct = a.Total == 0 ? 0 : (int)Math.Round(a.Score * 100.0 / a.Total);
+                        <li>
+                            <span><strong>@(a.Resource?.Title ?? "Course")</strong><small>@a.AttemptedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small></span>
+                            <span class="score-pill @(pct >= 80 ? "good" : pct >= 50 ? "ok" : "low")">@a.Score/@a.Total · @pct%</span>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="profile-panel">
+            <div class="section-head"><div><span class="eyebrow">PRACTICE</span><h2>Recent labs</h2></div><a asp-controller="Lab" asp-action="Index">All labs →</a></div>
+            @if (!Model.RecentLabs.Any())
+            {
+                <p class="muted">You haven't opened a virtual lab yet.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var l in Model.RecentLabs)
+                    {
+                        <li>
+                            <span><strong>@(l.VirtualLab?.Title ?? "Lab")</strong><small>@(l.VirtualLab?.Technology) · @l.StartedAt.ToLocalTime().ToString("dd MMM yyyy")</small></span>
+                            @if (l.Completed) { <span class="score-pill good">Completed</span> }
+                            else if (l.VirtualLab != null) { <a class="btn small secondary" asp-controller="Lab" asp-action="Workspace" asp-route-id="@l.VirtualLabId">Continue</a> }
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        <div class="profile-panel">
+            <div class="section-head"><div><span class="eyebrow">COMMUNITY</span><h2>My discussions</h2></div><a asp-controller="Forum" asp-action="Index">Open community →</a></div>
+            @if (!Model.MyPosts.Any())
+            {
+                <p class="muted">You haven't started a discussion yet.</p>
+            }
+            else
+            {
+                <ul class="profile-list">
+                    @foreach (var p in Model.MyPosts)
+                    {
+                        <li>
+                            <span><strong>@p.Title</strong><small>@p.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</small></span>
+                            <a class="btn small secondary" href="@(Url.Action("Index", "Forum") + "#post-" + p.Id)">View</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+
+    <aside class="profile-side">
+        <div class="profile-panel" id="edit">
+            <div class="section-head"><div><span class="eyebrow">SETTINGS</span><h2>Edit profile</h2></div></div>
+
+            <form asp-action="UploadPicture" method="post" enctype="multipart/form-data" class="profile-form">
+                <label>Profile picture <span class="field-optional">(JPG, PNG or WebP · max 2 MB)</span>
+                    <input type="file" name="picture" accept="image/png,image/jpeg,image/webp" required />
+                </label>
+                <button class="btn small" type="submit">Upload picture</button>
+            </form>
+            @if (!string.IsNullOrWhiteSpace(u.ProfilePictureUrl))
+            {
+                <form asp-action="RemovePicture" method="post" class="profile-form inline">
+                    <button class="link-danger" type="submit">Remove current picture</button>
+                </form>
+            }
+
+            <form asp-action="UpdateProfile" method="post" class="profile-form">
+                <label>Full name<input name="fullName" value="@u.FullName" required minlength="2" maxlength="50" /></label>
+                <label>Bio <span class="field-optional">(optional)</span><textarea name="bio" rows="3" maxlength="300" placeholder="What are you learning?">@u.Bio</textarea></label>
+                <button class="btn small" type="submit">Save profile</button>
+            </form>
+        </div>
+
+        <div class="profile-panel" id="security">
+            <div class="section-head"><div><span class="eyebrow">SECURITY</span><h2>Change password</h2></div></div>
+            <form asp-action="ChangePassword" method="post" class="profile-form">
+                <label>Current password<input type="password" name="currentPassword" autocomplete="current-password" required /></label>
+                <label>New password <span class="field-optional">(at least 8 characters)</span><input type="password" name="newPassword" autocomplete="new-password" required minlength="8" /></label>
+                <label>Confirm new password<input type="password" name="confirmPassword" autocomplete="new-password" required minlength="8" /></label>
+                <button class="btn small" type="submit">Change password</button>
+            </form>
+        </div>
+    </aside>
+</section>

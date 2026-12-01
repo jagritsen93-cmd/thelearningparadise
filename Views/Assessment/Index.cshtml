@@ -1,0 +1,65 @@
+@model IEnumerable<Resource>
+@{
+    ViewData["Title"] = "Self Assessments";
+    var counts = ViewBag.QuestionCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
+    var best = ViewBag.BestScores as Dictionary<int, int> ?? new Dictionary<int, int>();
+    var cats = ViewBag.Categories as List<string> ?? new List<string>();
+    var search = ViewBag.Search as string ?? "";
+    var category = ViewBag.Category as string ?? "";
+    var totalQuestions = counts.Values.Sum();
+}
+<section class="page-head page-brand-head">
+    <span class="eyebrow">SELF-ASSESSMENT</span>
+    <h1>Test what you know.</h1>
+    <p>@Model.Count() quizzes and @totalQuestions practice questions. Each answer comes with an explanation, so every attempt teaches you something.</p>
+</section>
+
+<section class="filters">
+    <form method="get" class="search-panel">
+        <div class="search-box">
+            <span>⌕</span>
+            <input name="search" value="@search" placeholder="Search quizzes by course or topic..." aria-label="Search quizzes" />
+        </div>
+        <select name="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+            @foreach (var c in cats)
+            {
+                if (category == c) { <option value="@c" selected>@c</option> }
+                else { <option value="@c">@c</option> }
+            }
+        </select>
+        <button class="btn" type="submit">Search</button>
+        @if (!string.IsNullOrWhiteSpace(search) || !string.IsNullOrWhiteSpace(category))
+        {
+            <a class="clear-filter" asp-action="Index">Clear</a>
+        }
+    </form>
+</section>
+
+<div class="cards assessment-cards">
+    @foreach (var r in Model)
+    {
+        var n = counts.TryGetValue(r.Id, out var c1) ? c1 : 0;
+        var minutes = Math.Max(1, (int)Math.Ceiling(n * 0.75));
+        var hasBest = best.TryGetValue(r.Id, out var bestPercent);
+        <article class="card">
+            <div class="card-icon">✓</div>
+            <div class="card-body">
+                <div class="pill-row">
+                    <span class="pill">@r.Category</span>
+                    @if (hasBest)
+                    {
+                        <span class="quiz-best @(bestPercent >= 80 ? "good" : "")">Best: @bestPercent%</span>
+                    }
+                </div>
+                <h3>@r.Title</h3>
+                <p>@n questions · about @minutes min · instant feedback with explanations.</p>
+                <a class="btn full" asp-action="Take" asp-route-id="@r.Id">@(hasBest ? "Try again" : "Start assessment")</a>
+            </div>
+        </article>
+    }
+</div>
+@if (!Model.Any())
+{
+    <div class="empty-state"><h2>No assessments found</h2><p>Try a different search or clear the filter.</p><a class="btn secondary" asp-action="Index">Show all quizzes</a></div>
+}

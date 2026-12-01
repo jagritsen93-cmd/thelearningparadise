@@ -1,0 +1,98 @@
+@model TheLearningParadise.Models.CoursePayment
+@{
+    ViewData["Title"] = "Course Payment";
+    var settings = ViewBag.Settings as TheLearningParadise.Models.PaymentSettings;
+    var qrUrl = settings?.QrImageUrl ?? "";
+    var bankName = settings?.BankName ?? "";
+    var accountName = settings?.AccountName ?? "";
+    var accountNumber = settings?.AccountNumber ?? "";
+    var extraInstructions = settings?.Instructions ?? "";
+    var hasBankQr = !string.IsNullOrWhiteSpace(qrUrl);
+    var hasAccount = bankName != "" || accountName != "" || accountNumber != "";
+    var amountText = Model.Amount.ToString("N0");
+}
+<section class="section narrow payment-review-page">
+    <a class="w3l-back" asp-controller="Payment" asp-action="History">← Payment history</a>
+    <span class="eyebrow">COURSE ENROLMENT</span>
+    <h1>Complete your payment</h1>
+    <p class="payment-order-line">@Model.Resource?.Title <span>Order @Model.OrderId</span></p>
+
+    <div class="payment-panel">
+        <div class="payment-qr-side">
+            @if (hasBankQr)
+            {
+                <img src="@qrUrl" alt="Bank payment QR code" class="payment-qr bank-qr" />
+                <span>Scan with your banking or wallet app</span>
+            }
+            else
+            {
+                <img src="@Url.Action("QrImage", new { id = Model.Id })" alt="Payment QR code" class="payment-qr" />
+                <span>Scan with your payment app</span>
+            }
+            <div class="pay-amount"><small>PAY EXACTLY</small><strong>NPR @amountText</strong></div>
+
+            <div class="pay-details">
+                <div class="pay-row">
+                    <span><small>ORDER ID · write this in the payment remark</small><b>@Model.OrderId</b></span>
+                    <button type="button" class="copy-btn" data-copy="@Model.OrderId">Copy</button>
+                </div>
+                @if (hasAccount)
+                {
+                    @if (bankName != "")
+                    {
+                        <div class="pay-row"><span><small>BANK / WALLET</small><b>@bankName</b></span></div>
+                    }
+                    @if (accountName != "")
+                    {
+                        <div class="pay-row"><span><small>ACCOUNT NAME</small><b>@accountName</b></span></div>
+                    }
+                    @if (accountNumber != "")
+                    {
+                        <div class="pay-row">
+                            <span><small>ACCOUNT NUMBER</small><b>@accountNumber</b></span>
+                            <button type="button" class="copy-btn" data-copy="@accountNumber">Copy</button>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="payment-instructions">
+            <span class="payment-status-chip">@Model.Status</span>
+            <h2>Pay, then submit your proof</h2>
+            <ol class="pay-steps">
+                <li>Scan the QR code and pay exactly <b>NPR @amountText</b>.</li>
+                <li>Write the order ID <b>@Model.OrderId</b> in the payment remark.</li>
+                <li>Enter the transaction reference and attach a screenshot below.</li>
+            </ol>
+            @if (!string.IsNullOrWhiteSpace(extraInstructions))
+            {
+                <p class="pay-extra">@extraInstructions</p>
+            }
+            <p>The course unlocks after an administrator verifies the payment.</p>
+            <form asp-action="SubmitPayment" method="post" enctype="multipart/form-data" class="proof-form">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <label>Payment reference number<input name="paymentReference" value="@Model.PaymentReference" placeholder="e.g. transaction ID" required maxlength="100" /></label>
+                <label class="upload-drop"><span class="upload-icon">↑</span><strong>Attach payment screenshot</strong><span>Choose a file from mobile or desktop · JPG, PNG, WEBP · up to 5 MB</span><input type="file" name="screenshot" id="proofImage" accept="image/png,image/jpeg,image/webp" /><small id="proofName">No screenshot selected</small></label>
+                <label>Or paste a screenshot link <span class="optional-label">optional</span><input name="proofUrl" placeholder="https://…" maxlength="500" /></label>
+                <button class="btn full" type="submit">Submit for admin verification →</button>
+            </form>
+            <p class="payment-privacy">Your proof is attached to this order for payment review.</p>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        document.getElementById('proofImage').addEventListener('change', e => {
+            const f = e.target.files[0];
+            document.getElementById('proofName').textContent = f ? f.name + ' · ' + (f.size / 1024 / 1024).toFixed(2) + ' MB' : 'No screenshot selected';
+            if (f && f.size > 5 * 1024 * 1024) { alert('Please choose an image smaller than 5 MB.'); e.target.value = ''; document.getElementById('proofName').textContent = 'No screenshot selected'; }
+        });
+        document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy') || '';
+            try { await navigator.clipboard.writeText(text); }
+            catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) { } t.remove(); }
+            const old = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = old, 1500);
+        }));
+    </script>
+}

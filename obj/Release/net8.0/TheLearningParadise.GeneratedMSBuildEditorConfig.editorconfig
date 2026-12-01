@@ -1,0 +1,168 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TheLearningParadise
+build_property.RootNamespace = TheLearningParadise
+build_property.ProjectDir = C:\Users\jagri\Downloads\TheLearningParadise\THE_LEARNING_PARADISE\TheLearningParadise_\TheLearningParadise\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\jagri\Downloads\TheLearningParadise\THE_LEARNING_PARADISE\TheLearningParadise_\TheLearningParadise
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/EditResource.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFJlc291cmNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/EditUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/Payments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGF5bWVudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/PaymentSettings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGF5bWVudFNldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Assessment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXNzZXNzbWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Assessment/Result.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXNzZXNzbWVudFxSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Assessment/Take.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXNzZXNzbWVudFxUYWtlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Forum/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm9ydW1cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Forum/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRm9ydW1cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Home/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBYm91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Lab/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFiXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Lab/Workspace.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGFiXFdvcmtzcGFjZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Payment/Checkout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxDaGVja291dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Payment/History.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxIaXN0b3J5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Payment/Qr.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxRci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Profile/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Profile/View.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZmlsZVxWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Resources/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzb3VyY2VzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Resources/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzb3VyY2VzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Resources/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVzb3VyY2VzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Shared/_Avatar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BdmF0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Shared/_Reactions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9SZWFjdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Shared/_ResourcePreview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9SZXNvdXJjZVByZXZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Student/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Student/Learn.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxMZWFybi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/Student/Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxOb3RpZmljYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/jagri/Downloads/TheLearningParadise/THE_LEARNING_PARADISE/TheLearningParadise_/TheLearningParadise/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

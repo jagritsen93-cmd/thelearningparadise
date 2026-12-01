@@ -1,0 +1,36 @@
+@model IEnumerable<Resource>
+@{ ViewData["Title"] = "Admin Dashboard"; }
+<section class="dash-head admin-dashboard-head">
+    <div>
+        <span class="eyebrow">@(User.IsInRole("Admin") ? "ADMIN" : "INSTRUCTOR") DASHBOARD</span>
+        <h1>Manage the platform</h1>
+        <p>Review learning content, manage users and keep the learning platform organized.</p>
+    </div>
+    <div class="admin-primary-actions">
+        <a class="btn btn-primary" asp-controller="Resources" asp-action="Create"><span>＋</span> New resource</a>
+    </div>
+</section>
+<section class="stats admin-stats">
+    <div class="stat-card"><div class="stat-icon">US</div><span>REGISTERED USERS</span><strong>@ViewBag.Users</strong><small>Accounts on the platform</small></div>
+    <div class="stat-card"><div class="stat-icon">LR</div><span>LEARNING RESOURCES</span><strong>@ViewBag.Resources</strong><small>Lessons and digital resources</small></div>
+    <div class="stat-card"><div class="stat-icon">✓</div><span>COMPLETIONS</span><strong>@ViewBag.Completed</strong><small>Completed learning activities</small></div>
+    <div class="stat-card"><div class="stat-icon">LAB</div><span>LIVE LABS</span><strong>@ViewBag.Labs</strong><small>Published practice labs</small></div>
+    <div class="stat-card"><div class="stat-icon">PAY</div><span>PENDING PAYMENTS</span><strong>@ViewBag.PendingPayments</strong><small>Awaiting verification</small></div>
+</section>
+<section class="admin-action-grid">
+    <a class="admin-action-card" asp-controller="Resources" asp-action="Create"><span class="admin-action-icon">＋</span><span><b>Create resource</b><small>Add a lesson, video, interactive activity or PDF.</small></span><strong>→</strong></a>
+    <a class="admin-action-card" asp-controller="Lab" asp-action="Index"><span class="admin-action-icon">LAB</span><span><b>Open virtual labs</b><small>Check the published practice catalogue.</small></span><strong>→</strong></a>
+    @if(User.IsInRole("Admin")){
+        <a class="admin-action-card" asp-action="Users"><span class="admin-action-icon">US</span><span><b>Manage users</b><small>Edit roles, accounts and active status.</small></span><strong>→</strong></a>
+    }
+    <a class="admin-action-card" asp-action="Payments"><span class="admin-action-icon">₨</span><span><b>View payments</b><small>Review course payment records and statuses.</small></span><strong>→</strong></a>
+</section>
+<section class="table-wrap admin-resource-table">
+    <div class="table-head admin-table-head"><div><span class="eyebrow">CONTENT</span><h2>Learning resources</h2></div><a class="btn small btn-outline" asp-controller="Resources" asp-action="Index">View library</a></div>
+    <table><thead><tr><th>Resource</th><th>Category</th><th>Type</th><th>Status</th><th class="admin-actions-heading">Actions</th></tr></thead><tbody>
+    @foreach(var r in Model){
+        <tr><td><strong>@r.Title</strong><small>@r.DurationMinutes min</small></td><td>@r.Category</td><td>@r.ResourceType</td><td><span class="status @(r.IsPublished?"live":"draft")">@(r.IsPublished?"Published":"Draft")</span></td><td><div class="admin-row-actions"><a class="row-btn row-edit" asp-action="EditResource" asp-route-id="@r.Id">Edit</a><form asp-action="DeleteResource" method="post" class="inline-form" onsubmit="return confirm('Delete this resource?');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@r.Id"><button class="row-btn row-delete" type="submit">Delete</button></form></div></td></tr>
+    }
+    @if(!Model.Any()){<tr><td colspan="5" class="admin-empty">No resources yet. <a asp-controller="Resources" asp-action="Create">Create the first resource →</a></td></tr>}
+    </tbody></table>
+</section>

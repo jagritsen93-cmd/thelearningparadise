@@ -1,0 +1,30 @@
+@model ReactionBarViewModel
+@{
+    const string thumb = "M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z";
+}
+@if (Model.CanReact)
+{
+    <form asp-controller="Forum" asp-action="React" method="post" class="react-form" data-react>
+        <input type="hidden" name="type" value="@Model.Type" />
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" name="value" value="1" class="react-btn like@(Model.Mine == 1 ? " active" : "")" title="Like" aria-label="Like">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="@thumb" fill="currentColor" /></svg>
+            <span data-count="like">@Model.Likes</span>
+        </button>
+        <button type="submit" name="value" value="-1" class="react-btn dislike@(Model.Mine == -1 ? " active" : "")" title="Dislike" aria-label="Dislike">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" class="flip"><path d="@thumb" fill="currentColor" /></svg>
+            <span data-count="dislike">@Model.Dislikes</span>
+        </button>
+    </form>
+}
+else
+{
+    <div class="react-form readonly">
+        <a class="react-btn like" asp-controller="Account" asp-action="Login" title="Sign in to like">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="@thumb" fill="currentColor" /></svg><span>@Model.Likes</span>
+        </a>
+        <a class="react-btn dislike" asp-controller="Account" asp-action="Login" title="Sign in to dislike">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" class="flip"><path d="@thumb" fill="currentColor" /></svg><span>@Model.Dislikes</span>
+        </a>
+    </div>
+}

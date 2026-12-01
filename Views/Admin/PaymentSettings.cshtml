@@ -1,0 +1,55 @@
+@model TheLearningParadise.Models.PaymentSettings
+@{ ViewData["Title"] = "Payment settings"; }
+<section class="section narrow">
+    <a class="w3l-back" asp-action="Payments">← Payment verification</a>
+    <span class="eyebrow">ADMIN</span>
+    <h1>Payment settings</h1>
+    <p>Upload your own bank or wallet QR. When a student presses <b>Pay now</b>, this QR appears on their payment page together with the exact amount, their order ID and the details below.</p>
+
+    <form asp-action="SavePaymentSettings" method="post" enctype="multipart/form-data" class="editor-form payment-settings-form">
+        <div class="qr-upload">
+            <div class="qr-preview">
+                @if (!string.IsNullOrWhiteSpace(Model.QrImageUrl))
+                {
+                    <img src="@Model.QrImageUrl" alt="Current bank QR" />
+                    <small>Current QR · updated @Model.UpdatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</small>
+                }
+                else
+                {
+                    <div class="qr-empty">No QR uploaded yet.<br />Students currently see an automatically generated demo QR.</div>
+                }
+            </div>
+            <div class="qr-controls">
+                <label>Bank / wallet QR image <span class="field-optional">(JPG, PNG or WebP · max 5 MB)</span>
+                    <input type="file" name="qrImage" id="qrImage" accept="image/png,image/jpeg,image/webp" />
+                </label>
+                <img id="qrNewPreview" class="qr-new-preview" alt="" hidden />
+                @if (!string.IsNullOrWhiteSpace(Model.QrImageUrl))
+                {
+                    <label class="check-line"><input type="checkbox" name="removeQr" value="true" /> Remove the current QR (go back to the demo QR)</label>
+                }
+            </div>
+        </div>
+
+        <label>Bank or wallet name <span class="field-optional">(optional)</span><input name="bankName" value="@Model.BankName" maxlength="120" placeholder="e.g. Nabil Bank / eSewa / Khalti" /></label>
+        <label>Account holder name <span class="field-optional">(optional)</span><input name="accountName" value="@Model.AccountName" maxlength="120" /></label>
+        <label>Account number <span class="field-optional">(optional)</span><input name="accountNumber" value="@Model.AccountNumber" maxlength="60" /></label>
+        <label>Extra instructions for students <span class="field-optional">(optional)</span><textarea name="instructions" rows="3" maxlength="800" placeholder="e.g. Pay from your own account and keep the screenshot.">@Model.Instructions</textarea></label>
+
+        <p class="form-hint">A bank QR image has a fixed receiver and cannot carry the amount, so the payment page shows the exact amount and the order ID prominently and asks students to put the order ID in the payment remark. You then match it when verifying.</p>
+        <button class="btn" type="submit">Save payment settings</button>
+    </form>
+</section>
+@section Scripts {
+    <script>
+        const qrInput = document.getElementById('qrImage');
+        const qrPrev = document.getElementById('qrNewPreview');
+        qrInput.addEventListener('change', () => {
+            const f = qrInput.files[0];
+            if (!f) { qrPrev.hidden = true; return; }
+            if (f.size > 5 * 1024 * 1024) { alert('Please choose an image smaller than 5 MB.'); qrInput.value = ''; qrPrev.hidden = true; return; }
+            qrPrev.src = URL.createObjectURL(f);
+            qrPrev.hidden = false;
+        });
+    </script>
+}

@@ -1,0 +1,36 @@
+@model ForumPostViewModel
+@{
+    var isVideo = !string.IsNullOrEmpty(Model.YouTubeId);
+    var hasThumb = !string.IsNullOrWhiteSpace(Model.ResourceThumbnail);
+    var title = string.IsNullOrWhiteSpace(Model.ResourceTitle) ? Model.Post.Title : Model.ResourceTitle;
+    var kind = string.IsNullOrWhiteSpace(Model.ResourceType) ? "Resource" : Model.ResourceType;
+    var host = "";
+    if (Uri.TryCreate(Model.ResourceUrl, UriKind.Absolute, out var uri))
+    {
+        host = uri.Host.StartsWith("www.") ? uri.Host.Substring(4) : uri.Host;
+    }
+    var source = string.IsNullOrWhiteSpace(Model.ResourceSource) ? host : Model.ResourceSource;
+    var icon = kind.Contains("YouTube", StringComparison.OrdinalIgnoreCase) ? "▶"
+             : kind.Contains("PDF", StringComparison.OrdinalIgnoreCase) ? "PDF"
+             : kind.Contains("GitHub", StringComparison.OrdinalIgnoreCase) ? "</>"
+             : "↗";
+}
+<div class="resource-preview@(isVideo ? " is-video" : "")">
+    <a class="rp-thumb@(hasThumb ? "" : " no-thumb")" href="@Model.ResourceUrl" target="_blank" rel="noopener noreferrer" data-youtube="@(isVideo ? Model.YouTubeId : null)" aria-label="Open: @title">
+        <span class="rp-fallback"><b>@icon</b><small>@host</small></span>
+        @if (hasThumb)
+        {
+            <img src="@Model.ResourceThumbnail" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.rp-thumb').classList.add('no-thumb');this.remove()" />
+        }
+        @if (isVideo)
+        {
+            <span class="rp-play" aria-hidden="true">▶</span>
+        }
+        <span class="rp-kind">@kind</span>
+    </a>
+    <div class="rp-meta">
+        <small class="rp-source">@source</small>
+        <a class="rp-title" href="@Model.ResourceUrl" target="_blank" rel="noopener noreferrer">@title</a>
+        <a class="rp-open" href="@Model.ResourceUrl" target="_blank" rel="noopener noreferrer">Open resource ↗</a>
+    </div>
+</div>

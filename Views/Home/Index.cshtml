@@ -1,0 +1,76 @@
+@{ViewData["Title"]="Learn without limits";var featured=ViewBag.Featured as List<Resource> ?? new();var categories=ViewBag.Categories;}
+<section class="hero hero-premium">
+ <div class="hero-copy reveal">
+  <div class="hero-kicker"><span class="kicker-dot"></span> DIGITAL LEARNING, BUILT FOR PROGRESS</div>
+  <h1>Turn curiosity<br>into <span>real skills.</span></h1>
+  <p>Explore high-quality digital resources, learn through multimedia, test your understanding and keep every step of your journey in one place.</p>
+  <div class="actions"><a class="btn btn-glow" asp-controller="Resources" asp-action="Index">Explore learning <b>→</b></a>@if (User.Identity?.IsAuthenticated == true)
+  {
+    <a class="btn ghost" asp-controller="Student" asp-action="Index">Go to my learning</a>
+  }
+  else
+  {
+    <a class="btn ghost" asp-controller="Account" asp-action="Register">Create free account</a>
+  }
+  </div>
+  <div class="hero-proof"><div><strong class="count-up" data-count="@ViewBag.ResourceCount" data-suffix="+">0</strong><span>learning resources</span></div><div><strong class="count-up" data-count="@ViewBag.CategoryCount">0</strong><span>learning areas</span></div><div><strong class="count-up static-count">24/7</strong><span>self-paced access</span></div></div>
+ </div>
+ <div class="hero-visual reveal delay-1">
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="hero-panel premium-panel">
+   <div class="panel-glow"></div><div class="panel-top"><span class="live-dot"></span><span>LEARNING DASHBOARD</span><span class="panel-dots">•••</span></div>
+   <div class="dashboard-mini-head"><div class="mini-avatar">TL</div><div><small>WELCOME BACK</small><h3>Ready to learn?</h3></div><span class="mini-bell">⌁</span></div>
+   <div class="dashboard-mini-progress"><div class="progress-top"><span>Weekly learning goal</span><b>72%</b></div><div class="preview-progress"><i style="width:72%"></i></div><small>Keep your momentum going</small></div>
+   <div class="mini-course-row"><div class="course-thumb"><span>▶</span></div><div><small>CONTINUE LEARNING</small><strong>JavaScript for Beginners</strong><span>30 min · Interactive</span></div><b>→</b></div>
+   <div class="mini-grid"><div><b>06</b><span>Resources</span></div><div><b>03</b><span>Assessments</span></div><div><b>01</b><span>Community</span></div></div>
+   <div class="floating-card card-a"><span class="float-icon">✓</span><span><b>Progress saved</b><small>You're on track</small></span></div>
+   <div class="floating-card card-b"><span class="float-icon">✦</span><span><b>Learn smarter</b><small>One step at a time</small></span></div>
+  </div>
+ </div>
+</section>
+<section class="trust-bar"><div><span class="trust-check">✓</span><span><b>Multimedia learning</b><small>Video, audio, images & text</small></span></div><div><span class="trust-check">✓</span><span><b>Self-assessment</b><small>Practice what you learn</small></span></div><div><span class="trust-check">✓</span><span><b>Progress tracking</b><small>See your learning journey</small></span></div><div><span class="trust-check">✓</span><span><b>Learning community</b><small>Share questions & ideas</small></span></div></section>
+<section class="section section-featured">
+ <div class="section-head"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Start with something useful.</h2><p class="section-subtitle">Short, focused resources that make it easy to learn a concept and put it into practice.</p></div><a class="arrow-link" asp-controller="Resources" asp-action="Index">View full library <span>→</span></a></div>
+ <div class="cards">
+@foreach (var r in featured)
+{
+    <article class="card resource-card reveal">
+        <div class="card-image">
+            <img src="@r.ImageUrl" alt="@r.Title" loading="lazy" />
+            <span class="image-badge">@r.ResourceType</span>
+            @if (r.Price > 0)
+            {
+                <span class="premium-badge">PREMIUM</span>
+            }
+            <span class="image-arrow">↗</span>
+        </div>
+        <div class="card-body">
+            <div class="pill-row">
+                <span class="pill">@r.Category</span>
+                <span class="duration">◷ @r.DurationMinutes min</span>
+            </div>
+            <h3>@r.Title</h3>
+            <p>@r.Description</p>
+            <div class="card-meta">
+                <span class="price-label">@(r.Price > 0 ? $"NPR {r.Price:N0}" : "FREE")</span>
+                <a asp-controller="Resources" asp-action="Details" asp-route-id="@r.Id">
+                    Open resource <b>→</b>
+                </a>
+            </div>
+        </div>
+    </article>
+}
+ </div>
+</section>
+
+<section class="category-section"><div class="category-heading"><span class="eyebrow">EXPLORE BY AREA</span><h2>Find your next topic.</h2><p>Browse the library by learning area and discover resources that match your goals.</p></div><div class="category-grid">@foreach(var c in categories){<a class="category-card" asp-controller="Resources" asp-action="Index" asp-route-category="@c.Name"><span class="category-icon">✦</span><span><strong>@c.Name</strong><small>@c.Count resources</small></span><b>→</b></a>}</div></section>
+<section class="experience-section"><div class="experience-copy reveal"><span class="eyebrow">A COMPLETE LEARNING LOOP</span><h2>Learn. Practice.<br><span>Come back stronger.</span></h2><p>TheLearningParadise brings the essential parts of digital learning together: discover a resource, engage with multimedia content, check your understanding and track your progress.</p><a class="text-link strong-link" asp-controller="Home" asp-action="About">See how the platform works →</a></div><div class="steps-card reveal delay-1"><div class="step active"><span>01</span><div><strong>Explore</strong><p>Find a topic and open a resource.</p></div><b>✓</b></div><div class="step"><span>02</span><div><strong>Engage</strong><p>Read, watch, listen and interact.</p></div><b>✓</b></div><div class="step"><span>03</span><div><strong>Practice</strong><p>Use self-assessments to check understanding.</p></div><b>✓</b></div><div class="step"><span>04</span><div><strong>Progress</strong><p>Complete resources and build your record.</p></div><b>✓</b></div></div></section>
+<section class="community-banner"><div><span class="eyebrow">LEARN TOGETHER</span><h2>Questions are part of learning.</h2><p>Join the community to ask questions, share ideas and learn from other students.</p></div><a class="btn light-btn" asp-controller="Forum" asp-action="Index">Visit community →</a></section>
+@if (User.Identity?.IsAuthenticated == true)
+{
+<section class="home-cta final-cta"><div><span class="eyebrow">KEEP GOING</span><h2>Pick up where you left off.</h2><p>Continue your courses, practise in a virtual lab or test yourself with a self-assessment.</p></div><div class="cta-actions"><a class="btn light-btn" asp-controller="Student" asp-action="Index">Continue learning</a><a class="light-link" asp-controller="Assessment" asp-action="Index">Take a self-assessment →</a></div></section>
+}
+else
+{
+<section class="home-cta final-cta"><div><span class="eyebrow">YOUR NEXT STEP</span><h2>Ready to make learning a habit?</h2><p>Create an account to save progress, complete assessments and continue where you left off.</p></div><div class="cta-actions"><a class="btn light-btn" asp-controller="Account" asp-action="Register">Create free account</a><a class="light-link" asp-controller="Resources" asp-action="Index">Browse without signing in →</a></div></section>
+}

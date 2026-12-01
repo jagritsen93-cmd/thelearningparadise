@@ -1,0 +1,9 @@
+@model Resource
+@{ ViewData["Title"] = "Enroll & Pay"; }
+<section class="page-head page-brand-head compact"><span class="eyebrow">COURSE ENROLLMENT</span><h1>Unlock @Model.Title</h1><p>Complete the payment step to access this paid learning resource.</p></section>
+<section class="payment-card">
+  <div class="payment-course"><img src="@Model.ImageUrl" alt="@Model.Title"><div><span class="pill">@Model.Category</span><h2>@Model.Title</h2><p>@Model.Description</p><div class="price-big">NPR @Model.Price.ToString("N0")</div></div></div>
+  <div class="payment-note"><strong>How payment works</strong><p>Press the button below and your payment QR appears together with your order details. Pay the exact amount, then upload a screenshot of your payment. The course unlocks as soon as an administrator verifies it.</p></div>
+  <form asp-action="CreateOrder" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@Model.Id"><button class="btn full" type="submit">Pay now →</button></form>
+  <a class="text-link" asp-controller="Resources" asp-action="Details" asp-route-id="@Model.Id">← Back to course</a>
+</section>

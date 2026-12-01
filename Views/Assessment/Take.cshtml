@@ -1,0 +1,25 @@
+@model Resource
+@{
+    ViewData["Title"] = "Assessment - " + Model.Title;
+    var questions = (List<AssessmentQuestion>)ViewBag.Questions;
+}
+<section class="page-head compact">
+    <span class="eyebrow">KNOWLEDGE CHECK · @questions.Count QUESTIONS</span>
+    <h1>@Model.Title</h1>
+    <p>Choose the best answer for each question. You will see explanations for every answer afterwards, and you can retake the quiz as often as you like.</p>
+</section>
+<form asp-action="Submit" method="post" class="quiz-form">
+    <input type="hidden" name="resourceId" value="@Model.Id" />
+    @for (int i = 0; i < questions.Count; i++)
+    {
+        var q = questions[i];
+        <fieldset class="quiz-question">
+            <legend><span>@(i + 1)</span> @q.Question</legend>
+            <label><input type="radio" name="answers[@q.Id]" value="A" required> <b>A.</b> @q.OptionA</label>
+            <label><input type="radio" name="answers[@q.Id]" value="B"> <b>B.</b> @q.OptionB</label>
+            <label><input type="radio" name="answers[@q.Id]" value="C"> <b>C.</b> @q.OptionC</label>
+            <label><input type="radio" name="answers[@q.Id]" value="D"> <b>D.</b> @q.OptionD</label>
+        </fieldset>
+    }
+    <button class="btn" type="submit">Submit assessment</button>
+</form>

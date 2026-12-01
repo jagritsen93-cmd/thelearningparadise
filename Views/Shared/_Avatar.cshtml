@@ -1,0 +1,13 @@
+@model AvatarViewModel
+@{
+    var name = (Model.Name ?? string.Empty).Trim();
+    var initial = name.Length == 0 ? "?" : name.Substring(0, 1).ToUpperInvariant();
+}
+@if (!string.IsNullOrWhiteSpace(Model.Url))
+{
+    <img class="avatar avatar-@Model.Size" src="@Model.Url" alt="@name" loading="lazy" />
+}
+else
+{
+    <span class="avatar avatar-@Model.Size avatar-initials" aria-hidden="true">@initial</span>
+}

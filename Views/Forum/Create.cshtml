@@ -1,0 +1,21 @@
+@model ForumPost
+@{ ViewData["Title"] = "Start a discussion"; }
+<section class="page-head compact"><span class="eyebrow">COMMUNITY</span><h1>Start a discussion</h1><p>Ask a useful question or share something that can help another learner.</p></section>
+<form asp-action="Create" method="post" class="editor-form" novalidate>
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label>Discussion title<input name="title" value="@Model.Title" placeholder="e.g. How should I practise JavaScript?" required minlength="3" maxlength="120"></label>
+    <label>Your message<textarea name="body" rows="6" placeholder="Share context, notes, a summary or why this resource is useful..." required minlength="10" maxlength="1800">@Model.Body</textarea></label>
+    <label>Resource link <span class="field-optional">(optional · YouTube, documentation, GitHub, article)</span><input type="url" name="resourceUrl" value="@(ViewBag.ResourceUrl as string)" maxlength="500" placeholder="https://www.youtube.com/watch?v=..." /></label>
+    <label>Resource title <span class="field-optional">(optional · leave empty to use the video or page title)</span><input name="resourceTitle" value="@(ViewBag.ResourceTitle as string)" maxlength="200" placeholder="e.g. JavaScript crash course for beginners" /></label>
+    <label>Resource type
+        <select name="resourceType">
+            @foreach (var option in new[] { "YouTube video / playlist", "Free course", "Documentation", "GitHub project", "Article / tutorial", "PDF / study notes", "Other free resource" })
+            {
+                if (option == (ViewBag.ResourceType as string)) { <option selected>@option</option> }
+                else { <option>@option</option> }
+            }
+        </select>
+    </label>
+    <p class="form-hint">Links appear as a thumbnail card with the real title (for YouTube, the video's own title and picture). Only share resources you have permission to link to.</p>
+    <button class="btn" type="submit">Post discussion</button> <a class="btn secondary" asp-action="Index">Cancel</a>
+</form>

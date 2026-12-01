@@ -1,0 +1,116 @@
+@model TheLearningParadise.Models.LabWorkspaceViewModel
+
+@{
+    ViewData["Title"] = Model.Lab.Title;
+    var language = Model.Lab.Technology;
+    var fileName = language.Contains("Python", StringComparison.OrdinalIgnoreCase)
+        ? "main.py"
+        : language.Contains("SQL", StringComparison.OrdinalIgnoreCase)
+            ? "query.sql"
+            : "index.html";
+}
+
+<div class="w3l-workspace-head">
+    <div class="workspace-title">
+        <a asp-action="Index" class="w3l-back">← All virtual labs</a>
+        <span class="eyebrow">@language · GUIDED PRACTICE</span>
+        <h1>@Model.Lab.Title</h1>
+        <p>@Model.Lab.Description</p>
+    </div>
+
+    <div class="w3l-completion">
+        @(Model.Completed ? "✓ Completed" : "● In progress")
+    </div>
+</div>
+
+<div class="w3l-workspace" id="labApp" data-language="@language" data-title="@Model.Lab.Title">
+    <textarea id="labStarter" hidden tabindex="-1" aria-hidden="true">@Model.Lab.StarterCode</textarea>
+    <aside class="w3l-lesson-sidebar">
+        <span class="eyebrow">IN THIS LAB</span>
+        <h3>Instructions</h3>
+        <p>@Model.Lab.Instructions</p>
+
+        <div class="w3l-task">
+            <b>Your task</b>
+            <p>Make a small change in the editor, run your code, and compare the result with the goal.</p>
+        </div>
+
+        <div class="w3l-tip">
+            <b>Tip</b>
+            <p>Experiment freely. Reset the starter code whenever you want.</p>
+        </div>
+
+        <a asp-action="Index" class="w3l-sidebar-return">Browse more labs →</a>
+    </aside>
+
+    <section class="w3l-workarea">
+        <div class="w3l-split">
+            <div class="w3l-pane w3l-pane-code">
+                <div class="w3l-editor-top">
+                    <div class="editor-heading">
+                        <span class="editor-dot"></span>
+                        <strong>Try it yourself</strong>
+                        <span class="editor-file">@fileName</span>
+                    </div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="w3l-button light" id="resetCode">Reset</button>
+                        <button type="button" class="w3l-button light" id="testCode">✓ Run tests</button>
+                        <button type="button" class="w3l-button run" id="runCode">▶ Run code</button>
+                    </div>
+                </div>
+
+                <div class="w3l-editor-body">
+                    <div class="w3l-line-numbers" id="lineNumbers">1</div>
+                    <textarea id="codeEditor" spellcheck="false" aria-label="Code editor">@Model.Code</textarea>
+                </div>
+            </div>
+
+            <div class="w3l-pane w3l-pane-result">
+                <div class="w3l-output-head">
+                    <div class="output-heading">
+                        <strong>Result</strong>
+                        <span id="outputMode">Live preview</span>
+                    </div>
+
+                    <div class="output-actions">
+                        <label class="live-toggle" id="liveToggleWrap" title="Update the preview automatically while you type"><input type="checkbox" id="liveToggle" checked> Auto-update</label>
+                        <span class="run-hint">Ctrl + Enter to run · Shift + Enter to test</span>
+                        <button type="button" id="expandPreview">Expand preview ↗</button>
+                    </div>
+                </div>
+
+                <iframe id="preview" title="Live code preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+            </div>
+        </div>
+
+        <form asp-action="Save" method="post" class="w3l-save-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Lab.Id" />
+            <input type="hidden" name="code" id="savedCode" value="@Model.Code" />
+
+            <div class="save-copy">
+                <strong>Keep your work</strong>
+                <span>Your latest code will be available when you return to this lab.</span>
+            </div>
+
+            <div class="save-actions">
+                <button type="submit" name="complete" value="false" class="w3l-button light">Save progress</button>
+                <button type="submit" name="complete" value="true" class="w3l-button run">Mark lab complete ✓</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/lab.js" asp-append-version="true"></script>
+    <script>
+        // If lab.js failed to load or crashed at start-up, say so instead of leaving dead buttons.
+        window.addEventListener('load', function () {
+            if (!window.__labReady) {
+                var status = document.getElementById('outputMode');
+                if (status) status.textContent = 'Lab script did not start. Press Ctrl+F5 to refresh; if it persists, check the browser console (F12).';
+            }
+        });
+    </script>
+}

@@ -1,0 +1,27 @@
+@model IEnumerable<User>
+@{ViewData["Title"]="Manage users";}
+<section class="page-head compact"><span class="eyebrow">ADMINISTRATION</span><h1>Manage users</h1><p>Review registered accounts, roles and active status. Admin accounts are protected and cannot be edited or deleted.</p></section>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+@foreach(var u in Model)
+{
+    var isAdmin = string.Equals(u.Role,"Admin",StringComparison.OrdinalIgnoreCase);
+    <tr>
+        <td><strong>@u.FullName</strong></td>
+        <td>@u.Username</td>
+        <td>@u.Email</td>
+        <td><span class="pill">@u.Role</span></td>
+        <td>@(u.IsActive?"Active":"Disabled")</td>
+        <td class="actions-cell">
+            @if(isAdmin)
+            {
+                <span class="muted">Protected admin</span>
+            }
+            else
+            {
+                <a asp-action="EditUser" asp-route-id="@u.Id">Edit</a>
+                <form asp-action="DeleteUser" method="post" onsubmit="return confirm('Delete this user?');">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@u.Id"><button type="submit">Delete</button></form>
+            }
+        </td>
+    </tr>
+}
+</tbody></table></div>

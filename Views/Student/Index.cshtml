@@ -1,0 +1,142 @@
+@model StudentDashboardViewModel
+@{
+    ViewData["Title"] = "My Learning";
+    var firstName = (User.Identity?.Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "there";
+}
+@functions {
+    // One course card, used by both sections so they always look the same.
+    string CardNote(CourseCardViewModel c) => c.Purchased
+        ? (c.PurchasedAt.HasValue ? "Bought " + c.PurchasedAt.Value.ToLocalTime().ToString("dd MMM yyyy") : "Purchased course")
+        : (c.Course.Price > 0 ? "Premium course" : "Free course");
+}
+
+<section class="dashboard-hero">
+    <div class="dash-head">
+        <div class="reveal">
+            <span class="eyebrow">LEARNING DASHBOARD</span>
+            <h1>Welcome back, @firstName.</h1>
+            <p>Your purchased courses, free courses, notifications and progress are all in one place.</p>
+        </div>
+        <div class="dash-actions reveal delay-1">
+            <a class="btn" asp-controller="Resources" asp-action="Index">Find resources</a>
+            <a class="btn secondary" asp-controller="Assessment" asp-action="Index">Self-assessments</a>
+            <a class="btn secondary" asp-controller="Profile" asp-action="Index">My profile</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats dashboard-stats">
+    <div class="stat-card accent"><div class="stat-icon">↗</div><span>OVERALL PROGRESS</span><strong>@Model.OverallPercent%</strong><div class="stat-progress"><i style="width:@Model.OverallPercent%"></i></div></div>
+    <div class="stat-card"><div class="stat-icon">▣</div><span>COURSES BOUGHT</span><strong>@Model.Purchased.Count</strong><small>verified course purchases</small></div>
+    <div class="stat-card"><div class="stat-icon">✓</div><span>COMPLETED</span><strong>@Model.CompletedCount</strong><small>courses finished</small></div>
+    <div class="stat-card"><div class="stat-icon">LAB</div><span>LAB PRACTICE</span><strong>@Model.LabsCompleted</strong><small>@Model.LabsAttempted labs attempted</small></div>
+</section>
+
+@if (Model.PendingPayments > 0)
+{
+    <div class="dashboard-notice">
+        <strong>Payment review in progress</strong>
+        <span>@Model.PendingPayments payment@(Model.PendingPayments == 1 ? "" : "s") waiting for admin verification. Your course unlocks automatically after approval.</span>
+        <a asp-controller="Payment" asp-action="History">View payments →</a>
+    </div>
+}
+
+<section class="dashboard-columns">
+    <div class="dashboard-learning">
+
+        @if (!Model.IsStaff)
+        {
+            <div class="section purchased-section" id="purchased">
+                <div class="section-head">
+                    <div><span class="eyebrow">YOUR PURCHASES</span><h2>My purchased courses <span class="count-chip">@Model.Purchased.Count</span></h2></div>
+                    <a asp-controller="Payment" asp-action="History">Payments &amp; receipts →</a>
+                </div>
+                <div class="cards">
+                    @foreach (var c in Model.Purchased)
+                    {
+                        var r = c.Course;
+                        <article class="card resource-card owned-card reveal">
+                            <div class="card-image">
+                                <img src="@r.ImageUrl" alt="@r.Title" loading="lazy">
+                                <span class="image-badge">@r.ResourceType</span>
+                                <span class="premium-badge owned">@(c.Completed ? "COMPLETED" : "PURCHASED")</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="pill-row"><span class="pill">@r.Category</span><span class="duration">◷ @r.DurationMinutes min</span></div>
+                                <h3>@r.Title</h3>
+                                <div class="learning-card-progress"><div><span>@(c.Completed ? "Completed" : "Course progress")</span><b>@c.Percent%</b></div><div class="mini-progress"><i style="width:@c.Percent%"></i></div></div>
+                                <div class="card-meta"><span>@CardNote(c)</span><a asp-action="Learn" asp-route-id="@r.Id">@(c.Percent > 0 ? "Continue" : "Start") <b>→</b></a></div>
+                            </div>
+                        </article>
+                    }
+                    @if (!Model.Purchased.Any())
+                    {
+                        <div class="empty-state full-grid">
+                            <h2>You haven't bought a course yet</h2>
+                            <p>Courses you buy will appear here, separate from free resources, as soon as the payment is verified.</p>
+                            <a class="btn" asp-controller="Resources" asp-action="Index">Browse premium courses</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-notice"><strong>Staff access</strong><span>As @(User.IsInRole("Admin") ? "an administrator" : "an instructor") you can open every course.</span></div>
+        }
+
+        <div class="section free-section" id="free">
+            <div class="section-head">
+                <div><span class="eyebrow">@(Model.IsStaff ? "ALL COURSES" : "FREE LEARNING")</span><h2>@(Model.IsStaff ? "Courses you can open" : "Free courses I've started") <span class="count-chip">@Model.FreeCourses.Count</span></h2></div>
+                <a asp-controller="Resources" asp-action="Index">Browse all →</a>
+            </div>
+            <div class="cards">
+                @foreach (var c in Model.FreeCourses)
+                {
+                    var r = c.Course;
+                    <article class="card resource-card reveal">
+                        <div class="card-image">
+                            <img src="@r.ImageUrl" alt="@r.Title" loading="lazy">
+                            <span class="image-badge">@r.ResourceType</span>
+                            @if (r.Price > 0) { <span class="premium-badge">PREMIUM</span> }
+                        </div>
+                        <div class="card-body">
+                            <div class="pill-row"><span class="pill">@r.Category</span><span class="duration">◷ @r.DurationMinutes min</span></div>
+                            <h3>@r.Title</h3>
+                            <div class="learning-card-progress"><div><span>@(c.Completed ? "Completed" : "Course progress")</span><b>@c.Percent%</b></div><div class="mini-progress"><i style="width:@c.Percent%"></i></div></div>
+                            <div class="card-meta"><span>@CardNote(c)</span><a asp-action="Learn" asp-route-id="@r.Id">@(c.Percent > 0 ? "Continue" : "Start") <b>→</b></a></div>
+                        </div>
+                    </article>
+                }
+                @if (!Model.FreeCourses.Any())
+                {
+                    <div class="empty-state full-grid">
+                        <h2>No free courses started yet</h2>
+                        <p>Open Explore and start any free course. It will be tracked here.</p>
+                        <a class="btn" asp-controller="Resources" asp-action="Index">Explore free courses</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <aside class="dashboard-notification-card">
+        <div class="section-head"><div><span class="eyebrow">NOTIFICATIONS</span><h2>Recent updates</h2></div><a asp-action="Notifications">See all</a></div>
+        @if (!Model.Notifications.Any())
+        {
+            <div class="notification-empty"><span>✓</span><p>No notifications yet. Payment approvals, replies to your discussions and learning updates will appear here.</p></div>
+        }
+        else
+        {
+            <div class="notification-list">
+                @foreach (var n in Model.Notifications)
+                {
+                    <a href="@(n.LinkUrl ?? Url.Action("Notifications", "Student"))" class="notification-item">
+                        <span class="notification-dot @n.Type.ToLowerInvariant()">@(n.Type == "Success" ? "✓" : n.Type == "Warning" ? "!" : "i")</span>
+                        <span><strong>@n.Title</strong><small>@n.Message</small><time>@n.CreatedAt.ToLocalTime().ToString("dd MMM, HH:mm")</time></span>
+                    </a>
+                }
+            </div>
+        }
+    </aside>
+</section>

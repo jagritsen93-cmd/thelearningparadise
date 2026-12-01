@@ -1,0 +1,4 @@
+@model IEnumerable<Notification>
+@{ViewData["Title"]="Notifications";}
+<section class="page-head compact"><span class="eyebrow">YOUR ACCOUNT</span><h1>Notifications</h1><p>Payment decisions and important learning updates appear here.</p></section>
+<section class="notification-page-list">@if(!Model.Any()){<div class="empty-state"><h2>You're all caught up</h2><p>No notifications have been generated yet.</p></div>}else{foreach(var n in Model){<a href="@(n.LinkUrl??"#")" class="notification-page-item"><span class="notification-dot @n.Type.ToLowerInvariant()">@(n.Type=="Success"?"✓":n.Type=="Warning"?"!":"i")</span><div><strong>@n.Title</strong><p>@n.Message</p><small>@n.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy, HH:mm")</small></div></a>}}</section>

@@ -1,0 +1,301 @@
+@model Resource
+@using System.Text.Json
+@using System.Text.RegularExpressions
+@using TheLearningParadise.Models
+@{
+    ViewData["Title"] = "Learn - " + Model.Title;
+    bool done = ViewBag.Completed ?? false;
+    int progressPercent = ViewBag.ProgressPercent ?? 0;
+    bool videoDone = ViewBag.VideoCompleted ?? false;
+    bool pdfDone = ViewBag.PdfCompleted ?? false;
+    bool hasVideo = ViewBag.HasVideo ?? false;
+    bool hasPdf = ViewBag.HasPdf ?? false;
+    int currentModule = ViewBag.Module ?? 1;
+    var modules = ViewBag.Modules as List<CourseModuleViewModel> ?? new List<CourseModuleViewModel>();
+    var current = modules.FirstOrDefault(x => x.Number == currentModule) ?? modules.FirstOrDefault() ?? new CourseModuleViewModel { Number = 1, Title = "Course module", Content = "Continue learning." };
+    var videoId = "";
+    if (hasVideo && !string.IsNullOrWhiteSpace(Model.MediaUrl))
+    {
+        var m = Regex.Match(Model.MediaUrl, @"(?:embed/|watch\?v=|youtu\.be/)([^?&/]+)", RegexOptions.IgnoreCase);
+        if (m.Success) videoId = m.Groups[1].Value;
+    }
+    var lines = current.Content.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+}
+<section class="learning-view course-learning-page">
+    <form id="progressToken" style="display:none">@Html.AntiForgeryToken()</form>
+    <a class="back-link" asp-action="Index">← Back to my learning</a>
+
+    <div class="learning-header course-learning-header reveal">
+        <div class="pill-row"><span class="pill">@Model.Category</span><span class="duration">◷ @Model.DurationMinutes min total</span><span class="pill">MODULE @currentModule OF 5</span></div>
+        <h1>@Model.Title</h1>
+        <p>@Model.Description</p>
+    </div>
+
+    <div class="course-progress-card">
+        <div class="course-progress-top">
+            <div><strong>Your learning progress</strong><span id="progressLabel">@progressPercent% complete</span></div>
+            <span id="progressStatus">@(done ? "Completed" : $"Module {currentModule} of 5")</span>
+        </div>
+        <div class="course-progress-track"><div id="courseProgressBar" style="width:@progressPercent%"></div></div>
+        <div class="module-stepper" aria-label="Course modules">
+            @foreach (var m in modules)
+            {
+                var available = m.Number == 1 || modules.Any(x => x.Number == m.Number - 1 && x.Completed);
+                if (available)
+                {
+                    <a class="module-step @(m.Number == currentModule ? "active" : "") @(m.Completed ? "complete" : "")" asp-action="Learn" asp-route-id="@Model.Id" asp-route-module="@m.Number">
+                        <span>@(m.Completed ? "✓" : m.Number.ToString())</span><b>Module @m.Number</b>
+                    </a>
+                }
+                else
+                {
+                    <span class="module-step locked"><span>@m.Number</span><b>Module @m.Number</b></span>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="learning-content module-learning-layout course-learning-shell">
+        <main class="content course-content module-page-card">
+            <div class="module-page-top">
+                <div><span class="eyebrow">MODULE @currentModule</span><h2>@current.Title</h2></div>
+                <span class="module-page-counter">@currentModule / 5</span>
+            </div>
+
+            <div class="module-reading" id="moduleReading">
+                @foreach (var raw in lines)
+                {
+                    var line = raw.Trim();
+                    if (line.StartsWith("## "))
+                    {
+                        <h3>@line.Substring(3)</h3>
+                    }
+                    else if (line.StartsWith("**") && line.EndsWith("**") && line.Length > 4)
+                    {
+                        <div class="practice-callout">@line.Trim('*')</div>
+                    }
+                    else if (line.StartsWith("- "))
+                    {
+                        <div class="course-bullet">@line.Substring(2)</div>
+                    }
+                    else if (Regex.IsMatch(line, @"^\d+\.\s"))
+                    {
+                        <div class="course-numbered">@line</div>
+                    }
+                    else
+                    {
+                        <p>@line</p>
+                    }
+                }
+            </div>
+
+            <div class="module-complete-card @(current.Completed ? "activity-complete" : "")">
+                <div class="activity-icon">@(current.Completed ? "✓" : currentModule.ToString("00"))</div>
+                <div class="module-complete-copy">
+                    <span class="eyebrow">MODULE COMPLETION</span>
+                    <h3>@(current.Completed ? "Module completed" : $"Finish Module {currentModule}")</h3>
+                    <p>Read the complete module, review the practice task, then confirm that you are ready to move forward. You cannot skip modules.</p>
+                    <small id="moduleHint">@(current.Completed ? "Completed and saved to your account." : "When you have finished this module, click the button below to save your progress.")</small>
+                    @if (current.Completed)
+                {
+                    <button id="moduleBtn" class="btn" type="button" disabled>Module completed ✓</button>
+                }
+                else
+                {
+                    <form asp-controller="Student" asp-action="CompleteModule" method="post" class="module-complete-form" id="completeModuleForm">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="module" value="@currentModule" />
+                        <button id="moduleBtn" class="btn" type="submit">Complete Module @currentModule</button>
+                    </form>
+                }
+                </div>
+            </div>
+
+            <div class="module-navigation">
+                @if (currentModule > 1)
+                {
+                    <a class="btn secondary" asp-action="Learn" asp-route-id="@Model.Id" asp-route-module="@(currentModule - 1)">← Previous module</a>
+                }
+                else { <span></span> }
+                @if (currentModule < 5)
+                {
+                    <a id="nextModule" class="btn @(current.Completed ? "" : "disabled-link")" asp-action="Learn" asp-route-id="@Model.Id" asp-route-module="@(currentModule + 1)" aria-disabled="@(current.Completed ? "false" : "true")">Next module →</a>
+                }
+                else
+                {
+                    <span class="module-last-note">After Module 5, complete the video and PDF activities below.</span>
+                }
+            </div>
+
+            @if (currentModule == 5)
+            {
+                @if (hasVideo)
+                {
+                    <div class="media-card course-media activity-media @(videoDone ? "activity-complete" : "")">
+                        <div class="media-label">
+                            <span>VIDEO LESSON</span>
+                            <span id="videoStatus">@(videoDone ? "✓ COMPLETED" : "VIDEO NOT COMPLETED")</span>
+                        </div>
+
+                        <div class="video-media">
+                            @if (!string.IsNullOrWhiteSpace(videoId))
+                            {
+                                <iframe id="youtubePlayer"
+                                src="https://www.youtube-nocookie.com/embed/@videoId?enablejsapi=1&rel=0"
+                                title="@Model.Title video lesson"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                                </iframe>
+                            }
+                            else
+                            {
+                                <video id="courseVideo"
+                                controls
+                                preload="metadata"
+                                poster="@Model.ImageUrl">
+                                    <source src="@Model.MediaUrl" type="video/mp4">
+                                </video>
+                            }
+                        </div>
+
+                        <div class="activity-footer">
+                            <p>When you have finished watching the video, click the button below.</p>
+
+                            <button type="button"
+                            id="finishVideoBtn"
+                            class="btn btn-primary"
+                            onclick="markVideo()">
+                                @(videoDone ? "✓ Video Completed" : "I Finished Watching the Video")
+                            </button>
+
+                            <span class="activity-check">
+                                @(videoDone ? "✓ Video completed" : "Video not completed yet")
+                            </span>
+                        </div>
+                    </div>
+                }
+                @if (hasPdf)
+                {
+                    <div class="pdf-learning-card activity-media @(pdfDone ? "activity-complete" : "")">
+                        <div class="pdf-head"><div><span class="eyebrow">COURSE READING PDF</span><h3>Read the downloadable material</h3><p>Open the notes here or download them for offline study. The PDF activity is part of course completion.</p></div><a class="btn secondary" href="@Model.PdfUrl" download>Download PDF ↓</a></div>
+                        <div class="pdf-frame-wrap"><iframe id="pdfViewer" src="@Model.PdfUrl#view=FitH" title="PDF course notes"></iframe></div>
+                        <div class="activity-footer"><button id="pdfBtn" class="btn" type="button" @(pdfDone ? "disabled" : "")>@(pdfDone ? "PDF completed ✓" : "I finished reading the PDF")</button><small id="pdfHint">@(pdfDone ? "This activity is complete." : "Review the material before confirming.")</small></div>
+                    </div>
+                }
+
+                @if (done)
+                {
+                    <div class="certificate-card certificate-celebration"><div><span class="eyebrow">COURSE COMPLETED</span><h2>Congratulations, @User.Identity?.Name!</h2><p>You completed all five modules and the required learning activities. Your certificate is ready to download and print.</p></div><div class="certificate-actions"><a class="btn" asp-action="DownloadCertificate" asp-route-id="@Model.Id">Download certificate PDF ↓</a><a class="btn secondary" asp-action="DownloadCertificate" asp-route-id="@Model.Id" target="_blank" rel="noopener">Open / print certificate ↗</a></div></div>
+                }
+                else
+                {
+                    <div class="course-finish-card"><span class="eyebrow">FINAL CHECK</span><h2>Finish the learning activities</h2><p>When Module 5, the video and the PDF are complete, your progress reaches 100% and the certificate appears here.</p><a class="btn secondary full" asp-controller="Assessment" asp-action="Take" asp-route-id="@Model.Id">Take self-assessment →</a></div>
+                }
+            }
+        </main>
+
+        <aside class="side-card sticky-card course-outline-card reveal delay-1">
+            <span class="eyebrow">YOUR COURSE</span>
+            <h3 class="outline-course-title">@Model.Title</h3>
+            <div class="outline-list">
+                @foreach (var m in modules)
+                {
+                    <a href="@Url.Action("Learn", "Student", new { id = Model.Id, module = m.Number })" class="outline-item @(m.Number == currentModule ? "current" : "")"><span>@(m.Completed ? "✓" : m.Number.ToString("00"))</span><strong>Module @m.Number</strong><small>@m.Title</small></a>
+                }
+            </div>
+            <div class="side-progress-mini"><div class="progress-top"><span>Progress</span><b id="sideProgress">@progressPercent%</b></div><div class="preview-progress"><i id="sideProgressBar" style="width:@progressPercent%"></i></div></div>
+            <div class="side-activity-list">
+                <span class="@(current.Completed ? "complete" : "")">@(current.Completed ? "✓" : currentModule.ToString("00")) Current module</span>
+                @if (hasVideo) { <span class="@(videoDone ? "complete" : "")">@(videoDone ? "✓" : "V") Video 90%</span> }
+                @if (hasPdf) { <span class="@(pdfDone ? "complete" : "")">@(pdfDone ? "✓" : "P") PDF notes</span> }
+            </div>
+            @if (done) { <a class="btn full" asp-action="DownloadCertificate" asp-route-id="@Model.Id">Certificate PDF ↓</a> }
+            <a class="btn secondary full" asp-controller="Assessment" asp-action="Take" asp-route-id="@Model.Id">Take assessment</a>
+        </aside>
+    </div>
+</section>
+@section Scripts {
+<script>
+const courseId=@Model.Id, currentModule=@currentModule;
+const learnUrl=@Html.Raw(JsonSerializer.Serialize(Url.Action("Learn", "Student", new { id = Model.Id })));
+const markUrl=@Html.Raw(JsonSerializer.Serialize(Url.Action("MarkActivity", "Student")));
+const csrf=(document.querySelector('#progressToken input[name="__RequestVerificationToken"]')||document.querySelector('input[name="__RequestVerificationToken"]'))?.value||'';
+const bar=document.getElementById('courseProgressBar'), sideBar=document.getElementById('sideProgressBar'), label=document.getElementById('progressLabel'), side=document.getElementById('sideProgress'), status=document.getElementById('progressStatus');
+const moduleBtn=document.getElementById('moduleBtn'), moduleHint=document.getElementById('moduleHint'), next=document.getElementById('nextModule');
+const pdfBtn=document.getElementById('pdfBtn'), pdfHint=document.getElementById('pdfHint'), pdfViewer=document.getElementById('pdfViewer');
+let current=@progressPercent;
+function paint(p,done){current=p;if(bar)bar.style.width=p+'%';if(sideBar)sideBar.style.width=p+'%';if(label)label.textContent=p+'% complete';if(side)side.textContent=p+'%';if(status)status.textContent=done?'Completed':`Module ${currentModule} of 5`;}
+
+// Sends one learning activity ('module' | 'pdf' | 'video') to the server.
+// NOTE: the posted field must be `activity: kind`. The parameter used to be called `name`
+// while the body used the shorthand `activity`, which silently posted this function's own
+// source code and made every request fail with 400.
+async function activity(kind,module=0,button=null){
+  const body=new URLSearchParams();
+  body.set('id',String(courseId));
+  body.set('activity',kind);
+  body.set('module',String(module));
+  body.set('__RequestVerificationToken',csrf);
+  if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent='Saving…';}
+  try{
+    const r=await fetch(markUrl,{
+      method:'POST',
+      credentials:'same-origin',
+      headers:{'Content-Type':'application/x-www-form-urlencoded','RequestVerificationToken':csrf,'X-Requested-With':'XMLHttpRequest'},
+      body:body.toString()
+    });
+    if(!r.ok){
+      let detail='';try{detail=(await r.text()).slice(0,160);}catch(_){}
+      throw new Error(`Request failed (${r.status}) ${detail}`.trim());
+    }
+    let x;
+    try{x=await r.json();}
+    catch(_){throw new Error('Your session may have expired. Please sign in again and retry.');}
+    if(!x||x.ok!==true) throw new Error('The server did not confirm the update.');
+    paint(x.percent,x.completed);
+
+    if(kind==='module'){
+      if(button) button.textContent='Module completed ✓';
+      if(x.nextModule && x.nextModule<=5){
+        if(moduleHint) moduleHint.textContent=`Module ${currentModule} completed. Opening Module ${x.nextModule}…`;
+        window.location.assign(`${learnUrl}?module=${x.nextModule}`);
+      }else{
+        if(moduleHint) moduleHint.textContent='Module 5 completed. Your final learning activities are now available.';
+        window.location.reload();
+      }
+      return;
+    }
+
+    if(kind==='pdf'){
+      if(button) button.textContent='PDF completed ✓';
+      if(pdfHint) pdfHint.textContent='This activity is complete.';
+    }
+    if(kind==='video'){
+      const vs=document.getElementById('videoStatus'); if(vs) vs.textContent='✓ COMPLETED';
+    }
+    // Once everything is done, reload so the certificate card appears.
+    if(x.completed) window.location.reload();
+  }catch(error){
+    console.error('Learning activity failed:',error);
+    if(button){button.disabled=false;button.textContent=button.dataset.originalText||'Try again';}
+    if(kind==='module' && moduleHint) moduleHint.textContent='Could not save the module: '+error.message;
+    if(kind==='pdf' && pdfHint) pdfHint.textContent='Could not save the PDF activity: '+error.message;
+  }
+}
+
+// Completing a module is a normal form post handled by the server (works without this script).
+const completeForm=document.getElementById('completeModuleForm');
+if(completeForm){completeForm.addEventListener('submit',()=>{if(moduleBtn){moduleBtn.textContent='Saving…';}});}
+if(next && next.getAttribute('aria-disabled')==='true'){next.addEventListener('click',e=>e.preventDefault());}
+if(pdfBtn && !pdfBtn.disabled){
+  pdfBtn.addEventListener('click',()=>activity('pdf',0,pdfBtn));
+}
+function markVideo(){if(!videoAlreadyDone)activity('video');}
+const videoAlreadyDone=@(videoDone.ToString().ToLowerInvariant());
+@if(!videoDone && !string.IsNullOrWhiteSpace(videoId))
+{
+            <text>window.onYouTubeIframeAPIReady=function(){new YT.Player('youtubePlayer',{});};</text>    <text>const yt=document.createElement('script');yt.src='https://www.youtube.com/iframe_api';document.head.appendChild(yt);</text>
+}
+const localVideo=document.getElementById('courseVideo');
+</script>
+}

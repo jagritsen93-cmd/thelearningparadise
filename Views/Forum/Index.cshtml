@@ -1,0 +1,157 @@
+@model List<ForumPostViewModel>
+@{
+    ViewData["Title"] = "Community";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var myId = int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var parsedId) ? parsedId : 0;
+    var isStaff = User.IsInRole("Admin") || User.IsInRole("Instructor");
+}
+@functions {
+    string Ago(DateTime utc)
+    {
+        var span = DateTime.UtcNow - utc;
+        if (span.TotalMinutes < 1) return "just now";
+        if (span.TotalMinutes < 60) return (int)span.TotalMinutes + " min ago";
+        if (span.TotalHours < 24) return (int)span.TotalHours + " h ago";
+        if (span.TotalDays < 7) return (int)span.TotalDays + " d ago";
+        return utc.ToLocalTime().ToString("dd MMM yyyy");
+    }
+    string RoleLabel(User? u) => u != null && (u.Role == "Admin" || u.Role == "Instructor") ? u.Role : "";
+}
+
+<section class="page-head page-brand-head">
+    <span class="eyebrow">COMMUNITY</span>
+    <h1>Learn together.</h1>
+    <p>Ask questions, share useful resources, reply to other learners and like the answers that helped you.</p>
+    <a class="btn" asp-action="Create">Start a discussion</a>
+</section>
+
+<section class="forum-list">
+    @foreach (var p in Model)
+    {
+        var author = p.Post.User;
+        var canDelete = signedIn && (p.Post.UserId == myId || isStaff);
+        <article class="forum-card post-card" id="post-@p.Post.Id">
+            <header class="post-head">
+                @await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = author?.FullName ?? "Learner", Url = author?.ProfilePictureUrl, Size = "md" })
+                <div class="post-author">
+                    <strong><a class="profile-name-link" asp-controller="Profile" asp-action="View" asp-route-id="@author?.Id">@(author?.FullName ?? "Learner")</a></strong>
+                    @if (RoleLabel(author) != "") { <span class="role-chip">@RoleLabel(author)</span> }
+                    <time datetime="@p.Post.CreatedAt.ToString("o")">@Ago(p.Post.CreatedAt)</time>
+                </div>
+                @if (canDelete)
+                {
+                    <form asp-action="DeletePost" method="post" class="post-delete" onsubmit="return confirm('Delete this discussion and all its replies?');">
+                        <input type="hidden" name="id" value="@p.Post.Id" />
+                        <button type="submit" class="link-danger">Delete</button>
+                    </form>
+                }
+            </header>
+
+            <h2 class="post-title">@p.Post.Title</h2>
+            @if (!string.IsNullOrWhiteSpace(p.Body))
+            {
+                <p class="post-body">@p.Body</p>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(p.ResourceUrl))
+            {
+                @await Html.PartialAsync("_ResourcePreview", p)
+            }
+
+            <div class="post-actions">
+                @await Html.PartialAsync("_Reactions", new ReactionBarViewModel { Type = "Post", Id = p.Post.Id, Likes = p.Likes, Dislikes = p.Dislikes, Mine = p.MyReaction, CanReact = signedIn })
+                <span class="reply-count">💬 @p.ReplyCount @(p.ReplyCount == 1 ? "reply" : "replies")</span>
+            </div>
+
+            <section class="replies" aria-label="Replies">
+                @foreach (var r in p.Replies)
+                {
+                    var ru = r.Reply.User;
+                    <div class="reply-item" id="reply-@r.Reply.Id">
+                        @await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = ru?.FullName ?? "Learner", Url = ru?.ProfilePictureUrl, Size = "sm" })
+                        <div class="reply-main">
+                            <div class="reply-meta"><strong><a class="profile-name-link" asp-controller="Profile" asp-action="View" asp-route-id="@ru?.Id">@(ru?.FullName ?? "Learner")</a></strong>@if (RoleLabel(ru) != "") { <span class="role-chip">@RoleLabel(ru)</span> }<time>@Ago(r.Reply.CreatedAt)</time></div>
+                            <p class="reply-body">@r.Reply.Body</p>
+                            <div class="reply-actions">
+                                @await Html.PartialAsync("_Reactions", new ReactionBarViewModel { Type = "Reply", Id = r.Reply.Id, Likes = r.Likes, Dislikes = r.Dislikes, Mine = r.MyReaction, CanReact = signedIn })
+                                @if (signedIn)
+                                {
+                                    <details class="sub-reply">
+                                        <summary>Reply</summary>
+                                        <form asp-action="Reply" method="post" class="reply-form">
+                                            <input type="hidden" name="postId" value="@p.Post.Id" />
+                                            <input type="hidden" name="parentReplyId" value="@r.Reply.Id" />
+                                            <textarea name="body" rows="2" maxlength="1500" required placeholder="Write a reply...">@("@" + (ru?.FullName ?? "Learner") + " ")</textarea>
+                                            <button class="btn small" type="submit">Reply</button>
+                                        </form>
+                                    </details>
+                                }
+                                @if (signedIn && (r.Reply.UserId == myId || isStaff))
+                                {
+                                    <form asp-action="DeleteReply" method="post" class="inline-delete" onsubmit="return confirm('Delete this reply?');">
+                                        <input type="hidden" name="id" value="@r.Reply.Id" />
+                                        <button type="submit" class="link-danger">Delete</button>
+                                    </form>
+                                }
+                            </div>
+
+                            @foreach (var c in r.Children)
+                            {
+                                var cu = c.Reply.User;
+                                <div class="reply-item child" id="reply-@c.Reply.Id">
+                                    @await Html.PartialAsync("_Avatar", new AvatarViewModel { Name = cu?.FullName ?? "Learner", Url = cu?.ProfilePictureUrl, Size = "xs" })
+                                    <div class="reply-main">
+                                        <div class="reply-meta"><strong><a class="profile-name-link" asp-controller="Profile" asp-action="View" asp-route-id="@cu?.Id">@(cu?.FullName ?? "Learner")</a></strong>@if (RoleLabel(cu) != "") { <span class="role-chip">@RoleLabel(cu)</span> }<time>@Ago(c.Reply.CreatedAt)</time></div>
+                                        <p class="reply-body">@c.Reply.Body</p>
+                                        <div class="reply-actions">
+                                            @await Html.PartialAsync("_Reactions", new ReactionBarViewModel { Type = "Reply", Id = c.Reply.Id, Likes = c.Likes, Dislikes = c.Dislikes, Mine = c.MyReaction, CanReact = signedIn })
+                                            @if (signedIn)
+                                            {
+                                                <details class="sub-reply">
+                                                    <summary>Reply</summary>
+                                                    <form asp-action="Reply" method="post" class="reply-form">
+                                                        <input type="hidden" name="postId" value="@p.Post.Id" />
+                                                        <input type="hidden" name="parentReplyId" value="@c.Reply.Id" />
+                                                        <textarea name="body" rows="2" maxlength="1500" required placeholder="Write a reply...">@("@" + (cu?.FullName ?? "Learner") + " ")</textarea>
+                                                        <button class="btn small" type="submit">Reply</button>
+                                                    </form>
+                                                </details>
+                                            }
+                                            @if (signedIn && (c.Reply.UserId == myId || isStaff))
+                                            {
+                                                <form asp-action="DeleteReply" method="post" class="inline-delete" onsubmit="return confirm('Delete this reply?');">
+                                                    <input type="hidden" name="id" value="@c.Reply.Id" />
+                                                    <button type="submit" class="link-danger">Delete</button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                @if (signedIn)
+                {
+                    <form asp-action="Reply" method="post" class="reply-form main-reply">
+                        <input type="hidden" name="postId" value="@p.Post.Id" />
+                        <textarea name="body" rows="2" maxlength="1500" required placeholder="Write a reply..."></textarea>
+                        <button class="btn small" type="submit">Reply</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="reply-signin"><a asp-controller="Account" asp-action="Login">Sign in</a> to reply, like or dislike.</p>
+                }
+            </section>
+        </article>
+    }
+    @if (!Model.Any())
+    {
+        <div class="empty-state"><h2>No discussions yet</h2><p>Be the first to ask a question or share a helpful resource.</p><a class="btn" asp-action="Create">Start a discussion</a></div>
+    }
+</section>
+@section Scripts {
+    <script src="~/js/forum.js" asp-append-version="true"></script>
+}
